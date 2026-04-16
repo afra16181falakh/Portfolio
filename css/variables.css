@@ -1,0 +1,45 @@
+:root {
+  /* Elegant Minimalist Dark Palette */
+  --bg-dark: #0f0f11;
+  --bg-darker: #0a0a0c;
+  --bg-card: #18181b;
+  --glass-border: rgba(255, 255, 255, 0.08);
+
+  --text-main: #f4f4f5;
+  --text-muted: #a1a1aa;
+  
+  --accent-primary: #e4e4e7; /* Clean silver white */
+  --accent-secondary: #71717a; /* Muted gray */
+  --accent-glow: rgba(255, 255, 255, 0.03); /* Subtle, no neon */
+
+  --gradient-text: linear-gradient(135deg, #ffffff, #a1a1aa);
+  --gradient-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+
+  /* Typography */
+  --font-main: 'Outfit', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Sizing and Spacing */
+  --container-width: 1200px;
+  --spacing-section: 6rem;
+
+  /* Effects */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
+  --transition-fast: 0.2s ease;
+  --transition-slow: 0.4s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--accent-primary);
+  border-radius: var(--radius-full);
+}

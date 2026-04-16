@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afra Falakh | AI/ML Engineer</title>
+    <meta name="description" content="Portfolio of Afra Falakh - AI/ML Engineer and Data-Driven Problem Solver transforming data into intelligent solutions.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Remix Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- Add component specific inline styles to new files later if needed, keeping them central for now -->
+    <style>
+        /* Hero Section Specific */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            z-index: 10;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero h2 {
+            font-size: 2rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 1rem;
+        }
+
+        /* About Section Specific */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image-container {
+            position: relative;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            aspect-ratio: 4 / 5;
+            width: 100%;
+            max-width: 450px;
+            margin: 0 auto;
+            background: var(--bg-card); /* Placeholder if no image */
+            display: block;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .about-image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 75%;
+            display: block;
+        }
+
+        .about-image-container i {
+            display: none;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .highlight-boxes {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-box {
+            padding: 1.5rem;
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+
+        .highlight-box i {
+            font-size: 2rem;
+            color: var(--accent-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            padding: 2rem;
+        }
+
+        .skill-category h3 {
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent-secondary);
+        }
+
+        .skill-item {
+            margin-bottom: 1rem;
+        }
+
+        .skill-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .skill-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-full);
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: var(--gradient-text);
+            border-radius: var(--radius-full);
+            width: 0; /* Animated via JS */
+            transition: width 1s ease-in-out;
+        }
+
+        /* Experience Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 20px;
+            top: 0;
+            height: 100%;
+            width: 2px;
+            background: var(--gradient-bg);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 60px;
+            margin-bottom: 3rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 12px;
+            top: 5px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--bg-dark);
+            border: 3px solid var(--accent-primary);
+            z-index: 2;
+        }
+
+        .timeline-content {
+            padding: 1.5rem;
+        }
+
+        .timeline-date {
+            color: var(--accent-secondary);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .timeline-company {
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .timeline-list {
+            list-style: none;
+        }
+
+        .timeline-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .timeline-list li::before {
+            content: '→';
+            position: absolute;
+            left: 0;
+            color: var(--accent-primary);
+        }
+
+        /* Projects Section */
+        .project-filters {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            padding: 0.5rem 1.5rem;
+            border-radius: var(--radius-full);
+            cursor: none;
+            transition: all var(--transition-fast);
+            font-family: var(--font-main);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            padding: 2rem;
+            height: 100%;
+            transition: transform var(--transition-fast);
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+
+        .project-icon {
+            font-size: 2.5rem;
+            color: var(--accent-primary);
+        }
+
+        .project-links a {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: color var(--transition-fast);
+        }
+
+        .project-links a:hover {
+            color: var(--text-main);
+        }
+
+        .project-title {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-family: var(--font-mono);
+            font-size: 0.85rem;
+            color: var(--accent-secondary);
+        }
+
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .tech-tag {
+            font-size: 0.8rem;
+            font-family: var(--font-mono);
+            padding: 0.2rem 0.8rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: var(--radius-full);
+            color: var(--text-muted);
+        }
+        
+        /* Certifications */
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .cert-card {
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .cert-card i {
+            font-size: 2rem;
+            color: var(--accent-secondary);
+        }
+
+        .cert-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        .contact-wrap {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all var(--transition-fast);
+        }
+
+        .social-link:hover {
+            background: var(--accent-primary);
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius-sm);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            transition: border-color var(--transition-fast);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+        }
+
+        .form-group textarea {
+            height: 150px;
+            resize: vertical;
+        }
+
+        /* Responsive adjustments */
+        /* Large Laptops / Desktops */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 4rem; }
+            .about-grid { gap: 2rem; }
+        }
+
+        /* Tablets */
+        @media (max-width: 900px) {
+            .about-grid, .contact-wrap {
+                grid-template-columns: 1fr;
+            }
+            .about-image-container {
+                max-width: 350px;
+                margin: 0 auto 2rem auto;
+            }
+            .hero h1 { font-size: 3.5rem; }
+            .hero h2 { font-size: 1.5rem; }
+            .highlight-boxes {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        /* Mobile Phones */
+        @media (max-width: 600px) {
+            .hero-content h1 { font-size: 2.5rem; }
+            .hero-content h2 { font-size: 1.2rem; }
+            .cta-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .cta-group .btn {
+                width: 100%;
+                text-align: center;
+            }
+            .about-image-container {
+                max-width: 280px;
+            }
+            .highlight-boxes {
+                grid-template-columns: 1fr;
+            }
+            .project-filters {
+                flex-wrap: wrap;
+            }
+            .timeline-item {
+                padding-left: 40px;
+            }
+            .timeline-dot {
+                left: -2px;
+            }
+            .timeline::before {
+                left: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Canvas Background -->
+    <canvas id="canvas-bg"></canvas>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot"></div>
+    <div class="cursor-outline"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo text-gradient">AFRA.</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#blogs">Blogs</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section class="hero container" id="home">
+            <div class="hero-content">
+                <h1>Hi, I'm <span class="text-gradient">Afra Falakh</span></h1>
+                <h2>AI/ML Engineer & Data-Driven Problem Solver</h2>
+                <p>Building Intelligent Systems. <span id="typing-text"></span><span class="caret"></span></p>
+                <div class="cta-group">
+                    <a href="#projects" class="btn btn-primary">View Projects</a>
+                    <a href="https://drive.google.com/file/d/1awTALednc3umWty8EzdDaPgDF56v0zIW/view?usp=sharing" target="_blank" class="btn btn-secondary" style="display: flex; align-items: center; gap: 0.5rem;"><i class="ri-file-download-line"></i> Resume</a>
+                    <a href="#contact" class="btn btn-secondary">Contact Me</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="section container" id="about">
+            <h2 class="title">About Me</h2>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <p>I am an AI/ML Engineering graduate from MVJ College of Engineering, passionate about machine learning, data analytics, and full-stack development.</p>
+                    <p>With experience in building scalable AI systems and solving real-world problems, I bridge the gap between complex algorithms and impactful user experiences.</p>
+                    <p>I thrive in both technical and creative domains, combining sharp analytical thinking with clear communication.</p>
+                    
+                    <div class="highlight-boxes">
+                        <div class="highlight-box glass-panel">
+                            <i class="ri-brain-line"></i>
+                            <h4>AI Systems</h4>
+                            <p style="font-size:0.8rem; margin:0;">Scalable Models</p>
+                        </div>
+                        <div class="highlight-box glass-panel">
+                            <i class="ri-bar-chart-box-line"></i>
+                            <h4>Data Analytics</h4>
+                            <p style="font-size:0.8rem; margin:0;">Deep Insights</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image-container reveal" style="padding: 0; background: transparent;">
+                    <img src="assets/profile.jpg" alt="Afra Falakh">
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section class="section container" id="skills">
+            <h2 class="title">Skills</h2>
+            <p class="subtitle">Technologies and methodologies I work with</p>
+            
+            <div class="skills-grid">
+                <!-- Programming -->
+                <div class="skill-category glass-panel reveal">
+                    <h3><i class="ri-code-s-slash-line"></i> Programming</h3>
+                    <div class="skill-group">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Python</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>C++ / Java / C#</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>SQL</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI / ML -->
+                <div class="skill-category glass-panel reveal">
+                    <h3><i class="ri-robot-2-line"></i> AI / ML</h3>
+                    <div class="skill-group">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>TensorFlow / PyTorch</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>NLP</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>ML Algorithms</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web & DB tools -->
+                <div class="skill-category glass-panel reveal">
+                    <h3><i class="ri-global-line"></i> Web & Data</h3>
+                    <div class="skill-group">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>HTML/CSS/JS</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Django / Spring / .NET</span><span>80%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="80%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>MySQL/PostgreSQL/MongoDB</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tools -->
+                <div class="skill-category glass-panel reveal">
+                    <h3><i class="ri-tools-line"></i> Developer Tools</h3>
+                    <div class="skill-group">
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Git / Docker / Postman</span><span>90%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="90%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>VS Code / Android Studio</span><span>95%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="95%"></div></div>
+                        </div>
+                        <div class="skill-item">
+                            <div class="skill-info"><span>Azure Data Studio / Swagger</span><span>85%</span></div>
+                            <div class="skill-bar"><div class="skill-progress" data-width="85%"></div></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section container" id="experience">
+            <h2 class="title">Experience</h2>
+            
+            <div class="timeline">
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot" style="border-color: var(--accent-secondary);"></div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-date">2021 — 2025</div>
+                        <h3 class="timeline-title">B.E. Artificial Intelligence & Machine Learning</h3>
+                        <div class="timeline-company">MVJ College of Engineering (CGPA: 7.0)</div>
+                        <ul class="timeline-list">
+                            <li>Comprehensive coursework in AI, data structures, algorithms, and advanced predictive analytics.</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-date">April 2025 — December 2025</div>
+                        <h3 class="timeline-title">AI/ML Intern</h3>
+                        <div class="timeline-company">ITC</div>
+                        <ul class="timeline-list">
+                            <li>Built multilingual speech-to-text pipelines using Whisper AI for scalable video transcription.</li>
+                            <li>Designed backend APIs and data models for an agriculture marketplace platform.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-date">October 2024 — April 2025</div>
+                        <h3 class="timeline-title">AI Data Analyst Intern</h3>
+                        <div class="timeline-company">Excelerate</div>
+                        <ul class="timeline-list">
+                            <li>Applied ML models to analyze student engagement and predict churn using Python.</li>
+                            <li>Created data-driven recommendation insights via EDA and visualization.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="timeline-item reveal">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content glass-panel">
+                        <div class="timeline-date">October 2024 — November 2024</div>
+                        <h3 class="timeline-title">Machine Learning Intern</h3>
+                        <div class="timeline-company">CodSoft</div>
+                        <ul class="timeline-list">
+                            <li>Implemented fraud detection models using classical ML algorithms (Random Forest).</li>
+                            <li>Built NLP-based movie genre classification using TF-IDF features.</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section class="section container" id="projects">
+            <h2 class="title">Featured Projects</h2>
+            <p class="subtitle">A selection of my best work in AI & Data</p>
+            
+            <div class="project-filters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="ai">AI/ML</button>
+                <button class="filter-btn" data-filter="data">Data</button>
+            </div>
+
+            <div class="projects-grid" id="projects-container">
+                
+                <div class="project-card glass-panel reveal" data-category="ai">
+                    <div class="project-header">
+                        <i class="ri-search-eye-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/RAG-ChatBot" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">RAG Chatbot (PDF Analyzer)</h3>
+                    <p class="project-desc">A semantic search and QnA system capable of analyzing dense PDF documents efficiently.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">LangChain</span>
+                        <span class="tech-tag">ChromaDB</span>
+                        <span class="tech-tag">Streamlit</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="ai data">
+                    <div class="project-header">
+                        <i class="ri-shield-check-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/Credit-card-fraud-detection" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Credit Card Fraud Detection</h3>
+                    <p class="project-desc">Implemented a Random Forest classifier that reduced false positives by 20%.</p>
+                    <div class="project-stats">
+                        <span><i class="ri-award-line"></i> 98.5% Accuracy</span>
+                    </div>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Pandas</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="data">
+                    <div class="project-header">
+                        <i class="ri-restaurant-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/Food-Delivery-Analysis" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Food Delivery Analysis</h3>
+                    <p class="project-desc">Exploratory data analysis and predictive modeling for optimizing food delivery timings.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="ai">
+                    <div class="project-header">
+                        <i class="ri-robot-2-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/ai-hiring-assistant" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AI Hiring Assistant</h3>
+                    <p class="project-desc">An intelligent system that streamlines the hiring process by parsing and evaluating candidate profiles.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">NLP</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Machine Learning</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="ai">
+                    <div class="project-header">
+                        <i class="ri-movie-2-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/Movie-genre-Classification" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Movie Genre Classification</h3>
+                    <p class="project-desc">A machine learning pipeline that classifies movies into genres based on synopsis and metadata.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="ai">
+                    <div class="project-header">
+                        <i class="ri-moon-cloudy-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/Dream-Interpreter" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Dream Interpreter</h3>
+                    <p class="project-desc">A generalized AI tool that processes and interprets dream scenarios using generative techniques.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Generative AI</span>
+                        <span class="tech-tag">Python</span>
+                    </div>
+                </div>
+                
+                <div class="project-card glass-panel reveal" data-category="data ai">
+                    <div class="project-header">
+                        <i class="ri-music-2-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/spotify-song-classifier" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">Spotify Song Classifier</h3>
+                    <p class="project-desc">Categorizing Spotify tracks into mood clusters using audio features and machine learning algorithms.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Data Analytics</span>
+                        <span class="tech-tag">Clustering</span>
+                    </div>
+                </div>
+
+                <div class="project-card glass-panel reveal" data-category="data">
+                    <div class="project-header">
+                        <i class="ri-store-2-line project-icon"></i>
+                        <div class="project-links">
+                            <a href="https://github.com/afra16181falakh/AgriMart" target="_blank"><i class="ri-github-line"></i></a>
+                        </div>
+                    </div>
+                    <h3 class="project-title">AgriMart Platform</h3>
+                    <p class="project-desc">A digital marketplace designed to connect farmers directly with consumers and distributors.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Django</span>
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Web</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Certifications -->
+        <section class="section container" id="certifications">
+            <h2 class="title">Certifications</h2>
+            <br><br>
+            <div class="cert-grid">
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-amazon-line"></i>
+                    <span class="cert-title">AWS Prompt Engineering</span>
+                </div>
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-amazon-fill"></i>
+                    <span class="cert-title">AWS AI-ML Fundamentals</span>
+                </div>
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-google-fill"></i>
+                    <span class="cert-title">Google Cloud Gen AI</span>
+                </div>
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-window-fill"></i>
+                    <span class="cert-title">ASP.NET Core Web Dev (ITC)</span>
+                </div>
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-building-line"></i>
+                    <span class="cert-title">IIT Bombay SQL & PHP</span>
+                </div>
+                <div class="cert-card glass-panel reveal">
+                    <i class="ri-braces-line"></i>
+                    <span class="cert-title">Google Full Stack Development</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Blogs Section -->
+        <section class="section container" id="blogs">
+            <h2 class="title" style="margin-bottom: 2rem;">Latest Articles</h2>
+            
+            <div class="projects-grid">
+                <div class="project-card glass-panel reveal" style="padding: 2rem;">
+                    <div class="project-header" style="margin-bottom: 1rem;">
+                        <i class="ri-article-line project-icon" style="color: var(--accent-primary);"></i>
+                    </div>
+                    <h3 class="project-title" style="margin-bottom: 0.5rem;">RAG is Powerful, But Page Indexing Makes It Smarter</h3>
+                    <p class="project-desc">A deep dive into how coupling Retrieval-Augmented Generation with precise page indexing vastly improves system intelligence and pinpoint data retrieval.</p>
+                    <a href="https://medium.com/@afrafalakh16/rag-is-powerful-but-page-indexing-makes-it-smarter-707be2e93d8a?source=rss-631a79ecb4d5------2" target="_blank" class="btn btn-secondary" style="margin-top: auto; padding: 0.5rem 1.5rem; font-size: 0.9rem;">Read on Medium</a>
+                </div>
+                
+                <div class="project-card glass-panel reveal" style="padding: 2rem;">
+                    <div class="project-header" style="margin-bottom: 1rem;">
+                        <i class="ri-brain-line project-icon" style="color: var(--accent-primary);"></i>
+                    </div>
+                    <h3 class="project-title" style="margin-bottom: 0.5rem;">AI Memory Is Broken, And We're Pretending It Isn't</h3>
+                    <p class="project-desc">Exploring the limitations of current context windows, the illusion of LLM memory, and how true persistent contextual understanding is fundamentally flawed today.</p>
+                    <a href="https://medium.com/@afrafalakh16/ai-memory-is-broken-and-were-pretending-it-isn-t-bbac34046b2e?source=rss-631a79ecb4d5------2" target="_blank" class="btn btn-secondary" style="margin-top: auto; padding: 0.5rem 1.5rem; font-size: 0.9rem;">Read on Medium</a>
+                </div>
+
+                <div class="project-card glass-panel reveal" style="padding: 2rem;">
+                    <div class="project-header" style="margin-bottom: 1rem;">
+                        <i class="ri-robot-2-line project-icon" style="color: var(--accent-primary);"></i>
+                    </div>
+                    <h3 class="project-title" style="margin-bottom: 0.5rem;">Beyond Copilots: Why 2025 Is the Year of Agentic AI</h3>
+                    <p class="project-desc">Analyzing the shift from passive AI assistants to autonomous agentic architectures capable of independently reasoning and executing multi-step workflows.</p>
+                    <a href="https://medium.com/@afrafalakh16/beyond-copilots-why-2025-is-the-year-of-agentic-ai-66dd2a27b493?source=rss-631a79ecb4d5------2" target="_blank" class="btn btn-secondary" style="margin-top: auto; padding: 0.5rem 1.5rem; font-size: 0.9rem;">Read on Medium</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="section container" id="contact">
+            <div class="contact-wrap">
+                <div class="contact-info reveal">
+                    <h2 class="title">Let's Connect</h2>
+                    <p style="color:var(--text-muted); margin-bottom: 2rem;">I'm currently looking for new opportunities. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+                    
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="ri-mail-line"></i></a>
+                        <a href="https://github.com/afra16181falakh" class="social-link" target="_blank"><i class="ri-github-line"></i></a>
+                        <a href="#" class="social-link"><i class="ri-linkedin-fill"></i></a>
+                        <a href="https://medium.com/@afrafalakh16" class="social-link" target="_blank"><i class="ri-medium-fill"></i></a>
+                    </div>
+                </div>
+                
+                <div class="contact-form reveal">
+                    <form class="glass-panel" style="padding:2rem;">
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <input type="text" placeholder="Name" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1rem;">
+                            <input type="email" placeholder="Email" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom: 1.5rem;">
+                            <textarea placeholder="Message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer style="text-align: center; padding: 2rem 0; color: var(--text-muted); font-family: var(--font-mono); font-size: 0.9rem;">
+        <p>Designed & Built by Afra Falakh &copy; 2026</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/script.js?v=2"></script>
+</body>
+</html>
