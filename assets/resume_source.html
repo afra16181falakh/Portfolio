@@ -6,19 +6,20 @@
     <style>
         @page {
             size: letter;
-            margin: 0.5in 0.6in 0.5in 0.6in;
+            margin: 0.35in 0.45in 0.35in 0.45in;
         }
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
         }
-        body {
+        html, body {
+            height: 100%;
             font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif;
             color: #111;
             background: #fff;
-            line-height: 1.35;
-            font-size: 10.5pt;
+            line-height: 1.25;
+            font-size: 9.5pt;
         }
         a {
             color: #003399;
@@ -29,17 +30,17 @@
         }
         .header {
             text-align: center;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
         .header h1 {
-            font-size: 20pt;
+            font-size: 18pt;
             font-weight: bold;
             letter-spacing: 1.5px;
-            margin-bottom: 4px;
+            margin-bottom: 2px;
             text-transform: uppercase;
         }
         .contact-info {
-            font-size: 9.5pt;
+            font-size: 9pt;
             color: #333;
         }
         .contact-info .sep {
@@ -47,32 +48,32 @@
             color: #666;
         }
         .section {
-            margin-bottom: 13px;
+            margin-bottom: 8px;
         }
         .section-title {
-            font-size: 11pt;
+            font-size: 10pt;
             font-weight: bold;
             text-transform: uppercase;
             letter-spacing: 0.8px;
             border-bottom: 1px solid #111;
-            padding-bottom: 2px;
-            margin-bottom: 6px;
+            padding-bottom: 1px;
+            margin-bottom: 4px;
         }
         .skills-table {
             width: 100%;
             border-collapse: collapse;
         }
         .skills-table td {
-            padding: 2px 0;
+            padding: 1px 0;
             vertical-align: top;
-            font-size: 10pt;
+            font-size: 9.2pt;
         }
         .skills-table .label {
             font-weight: bold;
-            width: 24%;
+            width: 25%;
         }
         .entry {
-            margin-bottom: 8px;
+            margin-bottom: 5px;
         }
         .entry-header {
             display: flex;
@@ -82,38 +83,39 @@
         }
         .entry-title {
             font-weight: bold;
-            font-size: 10.5pt;
+            font-size: 9.8pt;
         }
         .entry-subtitle {
             display: flex;
             justify-content: space-between;
             align-items: baseline;
             font-style: italic;
-            font-size: 9.5pt;
+            font-size: 9pt;
             color: #333;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
         }
         .entry-date {
             font-weight: normal;
             font-style: normal;
-            font-size: 9.5pt;
+            font-size: 9pt;
             color: #222;
         }
         ul.bullets {
             list-style-type: disc;
-            margin-left: 18px;
+            margin-left: 16px;
         }
         ul.bullets li {
-            margin-bottom: 3px;
-            font-size: 9.8pt;
+            margin-bottom: 2px;
+            font-size: 9pt;
             color: #222;
             text-align: justify;
+            line-height: 1.25;
         }
         .cert-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 3px 20px;
-            font-size: 9.8pt;
+            gap: 2px 20px;
+            font-size: 9pt;
         }
         .cert-item span.org {
             font-weight: bold;
@@ -128,9 +130,9 @@
         <div class="contact-info">
             +91 8105389870 <span class="sep">·</span> 
             <a href="mailto:afrafalakh16@gmail.com">afrafalakh16@gmail.com</a> <span class="sep">·</span> 
-            <a href="https://afrafalakh.vercel.app" target="_blank">Portfolio</a>
+            <a href="https://portfolio-beta-rosy-jsge53jlhm.vercel.app" target="_blank">Portfolio</a>
         </div>
-        <div class="contact-info" style="margin-top: 3px;">
+        <div class="contact-info" style="margin-top: 2px;">
             <a href="https://www.linkedin.com/in/afra-falakh-1a997328b/" target="_blank">LinkedIn</a> <span class="sep">·</span> 
             <a href="https://github.com/afra16181falakh" target="_blank">GitHub</a> <span class="sep">·</span> 
             <a href="https://medium.com/@afrafalakh16" target="_blank">Medium</a>
@@ -236,13 +238,13 @@
             <span class="entry-title">BE in Artificial Intelligence and Machine Learning, <span style="font-weight: normal;">MVJ College of Engineering</span></span>
             <span class="entry-date">2021 – 2025</span>
         </div>
-        <div style="font-size: 9.8pt; margin-top: 2px;">
+        <div style="font-size: 9pt; margin-top: 1px;">
             <strong>CGPA:</strong> 7.0
         </div>
     </div>
 
     <!-- Certifications -->
-    <div class="section">
+    <div class="section" style="margin-bottom: 0;">
         <div class="section-title">CERTIFICATIONS</div>
         <div class="cert-grid">
             <div class="cert-item"><span class="org">AWS:</span> Prompt Engineering</div>
