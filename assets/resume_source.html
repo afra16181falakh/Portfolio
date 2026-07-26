@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AFRA FALAKH - Resume</title>
+    <style>
+        @page {
+            size: letter;
+            margin: 0.5in 0.6in 0.5in 0.6in;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: "Latin Modern Roman", "Computer Modern", "Times New Roman", Times, serif;
+            color: #111;
+            background: #fff;
+            line-height: 1.35;
+            font-size: 10.5pt;
+        }
+        a {
+            color: #003399;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .header h1 {
+            font-size: 20pt;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+        }
+        .contact-info {
+            font-size: 9.5pt;
+            color: #333;
+        }
+        .contact-info .sep {
+            margin: 0 4px;
+            color: #666;
+        }
+        .section {
+            margin-bottom: 13px;
+        }
+        .section-title {
+            font-size: 11pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            border-bottom: 1px solid #111;
+            padding-bottom: 2px;
+            margin-bottom: 6px;
+        }
+        .skills-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .skills-table td {
+            padding: 2px 0;
+            vertical-align: top;
+            font-size: 10pt;
+        }
+        .skills-table .label {
+            font-weight: bold;
+            width: 24%;
+        }
+        .entry {
+            margin-bottom: 8px;
+        }
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1px;
+        }
+        .entry-title {
+            font-weight: bold;
+            font-size: 10.5pt;
+        }
+        .entry-subtitle {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            font-style: italic;
+            font-size: 9.5pt;
+            color: #333;
+            margin-bottom: 3px;
+        }
+        .entry-date {
+            font-weight: normal;
+            font-style: normal;
+            font-size: 9.5pt;
+            color: #222;
+        }
+        ul.bullets {
+            list-style-type: disc;
+            margin-left: 18px;
+        }
+        ul.bullets li {
+            margin-bottom: 3px;
+            font-size: 9.8pt;
+            color: #222;
+            text-align: justify;
+        }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3px 20px;
+            font-size: 9.8pt;
+        }
+        .cert-item span.org {
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>AFRA FALAKH</h1>
+        <div class="contact-info">
+            +91 8105389870 <span class="sep">·</span> 
+            <a href="mailto:afrafalakh16@gmail.com">afrafalakh16@gmail.com</a> <span class="sep">·</span> 
+            <a href="https://afrafalakh.vercel.app" target="_blank">Portfolio</a>
+        </div>
+        <div class="contact-info" style="margin-top: 3px;">
+            <a href="https://www.linkedin.com/in/afra-falakh-1a997328b/" target="_blank">LinkedIn</a> <span class="sep">·</span> 
+            <a href="https://github.com/afra16181falakh" target="_blank">GitHub</a> <span class="sep">·</span> 
+            <a href="https://medium.com/@afrafalakh16" target="_blank">Medium</a>
+        </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="section">
+        <div class="section-title">SKILLS</div>
+        <table class="skills-table">
+            <tr>
+                <td class="label">Languages & Frameworks</td>
+                <td>Python, C#, SQL, FastAPI, .NET, Django, Node.js, Express, JavaScript</td>
+            </tr>
+            <tr>
+                <td class="label">AI & Data Engineering</td>
+                <td>LangChain, OpenAI Whisper, ChromaDB, PostgreSQL, MongoDB, Redis</td>
+            </tr>
+            <tr>
+                <td class="label">Developer Tools & DevOps</td>
+                <td>Docker, Git, WebSockets, Postman, Swagger, xUnit, Moq, Azure Data Studio</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Work Experience -->
+    <div class="section">
+        <div class="section-title">WORK EXPERIENCE</div>
+        
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">Hutech Solutions</span>
+                <span class="entry-date">May 2026 – Present</span>
+            </div>
+            <div class="entry-subtitle">
+                <span>AI-ML Engineer</span>
+                <span>On-Site</span>
+            </div>
+            <ul class="bullets">
+                <li>Engineered a Gemini-driven multi-agent system with Human-in-the-Loop guardrails, automating resume scoring, interview scheduling via SMTP, and offer letter generation.</li>
+                <li>Developed conversational text-to-insight data bots and analytics dashboards that allow stakeholders to query complex manufacturing and cost data.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">ITC InfoTech</span>
+                <span class="entry-date">April 2025 – December 2025</span>
+            </div>
+            <div class="entry-subtitle">
+                <span>AI-ML Intern</span>
+                <span>Hybrid</span>
+            </div>
+            <ul class="bullets">
+                <li>Built scalable audio processing pipelines using OpenAI’s Whisper model to transcribe and translate regional advisory videos into structured text for multilingual accessibility.</li>
+                <li>Architected RESTful microservices and relational data schemas supporting an enterprise agriculture marketplace platform, enabling seamless product cataloging and transaction tracking.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Projects -->
+    <div class="section">
+        <div class="section-title">PROJECTS</div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">Ghost Author (Autonomous Code-Quality Agent)</span>
+                <span class="entry-date"><a href="https://github.com/afra16181falakh/Ghost-Author" target="_blank">GitHub</a></span>
+            </div>
+            <ul class="bullets">
+                <li>Engineered an autonomous AI agent leveraging AST static analysis and Gemini LLM to detect code smells, execute safe refactors in Git-worktree sandboxes, and open validated GitHub PRs.</li>
+                <li>Architected an async backend pipeline using FastAPI, Celery, and Redis, with WebSockets for real-time execution status streaming to a React dashboard.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">AyurCare-AI (HealthTech Monorepo)</span>
+                <span class="entry-date"><a href="https://github.com/afra16181falakh/Ayurcare-AI-" target="_blank">GitHub</a></span>
+            </div>
+            <ul class="bullets">
+                <li>Built a RAG-powered healthcare assistant (FastAPI, Gemini 2.0 Flash) delivering symptom diagnosis, personalized dietary plans, and automated doctor consultation booking.</li>
+                <li>Architected a full-stack monorepo with Node.js/PostgreSQL APIs and dual-portal React PWAs, featuring legacy to-relational data migrations and automated mobile build pipelines.</li>
+            </ul>
+        </div>
+
+        <div class="entry">
+            <div class="entry-header">
+                <span class="entry-title">SparkleAI (AR E-Commerce Platform)</span>
+                <span class="entry-date"><a href="https://github.com/afra16181falakh/SparkleAI" target="_blank">GitHub</a></span>
+            </div>
+            <ul class="bullets">
+                <li>Engineered full-stack RESTful APIs, database schemas, and responsive UI components for a virtual e-commerce platform that reduces in-store visits.</li>
+                <li>Collaborated with computer vision engineers to integrate camera-based AR/VR fitting engines, enabling real-time jewelry try-on experiences.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Education -->
+    <div class="section">
+        <div class="section-title">EDUCATION</div>
+        <div class="entry-header">
+            <span class="entry-title">BE in Artificial Intelligence and Machine Learning, <span style="font-weight: normal;">MVJ College of Engineering</span></span>
+            <span class="entry-date">2021 – 2025</span>
+        </div>
+        <div style="font-size: 9.8pt; margin-top: 2px;">
+            <strong>CGPA:</strong> 7.0
+        </div>
+    </div>
+
+    <!-- Certifications -->
+    <div class="section">
+        <div class="section-title">CERTIFICATIONS</div>
+        <div class="cert-grid">
+            <div class="cert-item"><span class="org">AWS:</span> Prompt Engineering</div>
+            <div class="cert-item"><span class="org">Google Cloud:</span> GenAI: Beyond the Chatbot</div>
+            <div class="cert-item"><span class="org">AWS:</span> AI-ML Fundamentals</div>
+            <div class="cert-item"><span class="org">IIT Bombay:</span> SQL and PHP</div>
+            <div class="cert-item"><span class="org">ITC:</span> Mastering ASP.NET Core</div>
+            <div class="cert-item"><span class="org">Google Developers:</span> Full Stack Development</div>
+        </div>
+    </div>
+
+</body>
+</html>

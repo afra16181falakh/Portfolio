@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* --- Typing Animation --- */
-    const textRoles = ["Machine Learning Models", "Data Pipelines", "Intelligent Systems", "Predictive Analytics"];
+    const textRoles = ["Multi-Agent AI Systems", "Speech & Audio Pipelines", "RAG & LLM Architectures", "Full-Stack AI Applications"];
     let roleIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
